@@ -1,0 +1,41 @@
+{
+  "name": "langgraph-agent-assessment",
+  "version": "1.0.0",
+  "description": "LangGraph Agent with Weaviate RAG and Chart.js Tool",
+  "main": "src/index.ts",
+  "scripts": {
+    "start": "ts-node --transpile-only src/index.ts",
+    "api": "ts-node --transpile-only src/api-server.ts",
+    "dev": "nodemon --exec ts-node --transpile-only src/api-server.ts",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:logs": "docker-compose logs -f weaviate",
+    "docker:status": "docker ps",
+    "setup": "npm install && npm run docker:up"
+  },
+  "keywords": [
+    "langgraph",
+    "langchain",
+    "weaviate",
+    "rag",
+    "llm"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "dependencies": {
+    "@langchain/core": "^0.3.0",
+    "@langchain/google-genai": "^0.1.0",
+    "@langchain/langgraph": "^0.2.16",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "weaviate-ts-client": "^2.2.0",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.25",
+    "@types/node": "^22.0.0",
+    "nodemon": "^3.1.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.5.0"
+  }
+}
